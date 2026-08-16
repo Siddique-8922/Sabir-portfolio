@@ -1,26 +1,443 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
+/* =========================================================
+   THE SABIR LIFE — DESIGN TOKENS
+========================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Main */
+  --background: #050505;
+  --foreground: #f4f1e8;
+
+  /* Gold */
+  --gold: #c9a227;
+  --gold-light: #e0bd45;
+  --gold-dark: #8f7217;
+
+  /* Text */
+  --muted: #9b9b9b;
+  --muted-light: #c4c4c4;
+
+  /* Surfaces */
+  --surface: #0b0b0b;
+  --surface-light: #111111;
+
+  /* Borders */
+  --border: rgba(201, 162, 39, 0.28);
+  --border-hover: rgba(201, 162, 39, 0.65);
+
+  /* Navbar */
+  --nav-bg: rgba(5, 5, 5, 0.88);
+
+  /* Cursor */
+  --cursor-color: #c9a227;
+  --cursor-glow: rgba(201, 162, 39, 0.7);
+  --cursor-hover-bg: rgba(201, 162, 39, 0.08);
+
+  /* Shadows */
+  --card-shadow: rgba(0, 0, 0, 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+html.light {
+  --background: #f4f1e8;
+  --foreground: #111111;
+
+  --gold: #a27c08;
+  --gold-light: #c39a24;
+  --gold-dark: #806208;
+
+  --muted: #555555;
+  --muted-light: #777777;
+
+  --surface: #eeeade;
+  --surface-light: #e7e2d5;
+
+  --border: rgba(162, 124, 8, 0.25);
+  --border-hover: rgba(162, 124, 8, 0.60);
+
+  --nav-bg: rgba(244, 241, 232, 0.92);
+
+  --cursor-color: #a27c08;
+  --cursor-glow: rgba(162, 124, 8, 0.55);
+  --cursor-hover-bg: rgba(162, 124, 8, 0.08);
+
+  --card-shadow: rgba(60, 50, 20, 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: "Manrope", sans-serif;
+
+  overflow-x: hidden;
+
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
 }
+
+/* =========================================================
+   LINKS / BUTTONS
+========================================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+  background: var(--gold);
+  color: var(--background);
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.font-display {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.font-sans {
+  font-family: "Manrope", sans-serif;
+}
+
+/* =========================================================
+   THEME UTILITIES
+========================================================= */
+
+.theme-bg {
+  background-color: var(--background);
+}
+
+.theme-text {
+  color: var(--foreground);
+}
+
+.theme-gold {
+  color: var(--gold);
+}
+
+.theme-muted {
+  color: var(--muted);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-surface {
+  background-color: var(--surface);
+}
+
+.theme-surface-light {
+  background-color: var(--surface-light);
+}
+
+/* =========================================================
+   GOLD UTILITIES
+========================================================= */
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-gold-light {
+  color: var(--gold-light);
+}
+
+.border-gold {
+  border-color: var(--border);
+}
+
+/* =========================================================
+   LUXURY CARD
+========================================================= */
+
+.luxury-card {
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+
+  transition:
+    background-color 0.5s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.luxury-card:hover {
+  border-color: var(--border-hover);
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 20px 60px var(--card-shadow),
+    0 0 35px rgba(201, 162, 39, 0.08);
+}
+
+/* =========================================================
+   GOLD GLOW
+========================================================= */
+
+.gold-glow {
+  box-shadow:
+    0 0 40px rgba(201, 162, 39, 0.08),
+    0 0 80px rgba(201, 162, 39, 0.04);
+}
+
+/* =========================================================
+   GOLD DIVIDER
+========================================================= */
+
+.gold-line {
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+
+  opacity: 0.65;
+}
+
+/* =========================================================
+   HIDE SCROLLBAR
+========================================================= */
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* =========================================================
+   CUSTOM LUXURY CURSOR
+========================================================= */
+
+.custom-cursor {
+  position: fixed;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid var(--cursor-color);
+
+  border-radius: 9999px;
+
+  pointer-events: none;
+
+  z-index: 99999;
+
+  transform:
+    translate(-50%, -50%)
+    scale(0.7);
+
+  opacity: 0;
+
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    transform 0.25s ease,
+    opacity 0.2s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+
+  background: transparent;
+
+  mix-blend-mode: normal;
+}
+
+.custom-cursor::before {
+  content: "";
+
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: var(--cursor-color);
+
+  box-shadow:
+    0 0 12px var(--cursor-glow);
+
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background 0.25s ease;
+}
+
+.custom-cursor-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+.custom-cursor-hover {
+  width: 58px;
+  height: 58px;
+
+  background: var(--cursor-hover-bg);
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.05);
+}
+
+.custom-cursor-hover::before {
+  width: 7px;
+  height: 7px;
+}
+
+/* =========================================================
+   THEME TRANSITIONS
+========================================================= */
+
+body,
+header,
+section,
+nav,
+article,
+div,
+button,
+a {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease;
+}
+
+/* =========================================================
+   SCROLL INDICATOR
+========================================================= */
+
+@keyframes scrollArrow {
+  0% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateY(9px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+}
+
+.animate-scroll-arrow {
+  display: inline-block;
+  animation: scrollArrow 1.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}   
