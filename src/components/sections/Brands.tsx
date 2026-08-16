@@ -7,32 +7,32 @@ const brands = [
   {
     name: "ZARA",
     type: "Fashion",
-    image: "/images/brands/zara.jpg",
+    image: "/images/brands/zara.png",
   },
   {
     name: "BRILAN PROFESSIONAL",
     type: "Brand Collaboration",
-    image: "/images/brands/brilan.jpg",
+    image: "/images/brands/brilan.png",
   },
   {
     name: "ROSEBRITE",
     type: "Premium Cosmetics",
-    image: "/images/brands/rosebrite.jpg",
+    image: "/images/brands/rosebrite.png",
   },
   {
     name: "BENTICA",
     type: "Skincare",
-    image: "/images/brands/bentica.jpg",
+    image: "/images/brands/bentica.png",
   },
   {
     name: "EVALAXY",
     type: "Brand Collaboration",
-    image: "/images/brands/evalaxy.jpg",
+    image: "/images/brands/evalaxy.png",
   },
   {
     name: "ADIL QADRI",
     type: "Perfume",
-    image: "/images/brands/adil.jpg",
+    image: "/images/brands/adil.png",
     status: "Collaboration in Progress",
   },
 ];
@@ -201,10 +201,8 @@ export default function Brands() {
                   bg-[var(--surface)]
                   transition-all
                   duration-500
-
                   group-hover:-translate-y-1
                   group-hover:border-[var(--border-hover)]
-
                   group-hover:shadow-[0_25px_70px_rgba(201,162,39,0.10)]
                 "
               >
@@ -227,6 +225,7 @@ export default function Brands() {
                     ease-out
                     group-hover:scale-[1.04]
                   "
+                  priority={index < 3}
                 />
 
                 {/* =========================
@@ -414,13 +413,10 @@ export default function Brands() {
               uppercase
               tracking-[0.22em]
               text-[var(--gold)]
-
               transition-all
               duration-300
-
               hover:bg-[var(--gold)]
               hover:text-[var(--background)]
-
               hover:shadow-[0_0_35px_rgba(201,162,39,0.15)]
             "
           >
